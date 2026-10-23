@@ -1,0 +1,7 @@
+FROM registry.opensuse.org/opensuse/tumbleweed:latest
+RUN zypper --non-interactive refresh && zypper --non-interactive install --no-recommends \
+      gcc gcc-c++ meson ninja git pkgconf-pkg-config \
+      glib2-devel libgusb-devel libgudev-1_0-devel libpixman-1-0-devel \
+      mozilla-nss-devel libopenssl-devel cairo-devel gobject-introspection-devel \
+      systemd-devel udev \
+    && zypper clean --all

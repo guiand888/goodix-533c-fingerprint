@@ -1,0 +1,24 @@
+output/
+cache/
+
+# legacy, pre-submodule artifacts (kept locally, unused)
+/libfprint/
+/libfprint-2-tod1-goodix-0.0.6/
+/libfprint-2-tod1-goodix_0.0.4-0ubuntu1somerville1/
+*.tar.gz
+
+# editor / tooling
+.claude/
+.idea
+.vscode
+.direnv/
+
+# zero-byte placeholder dotfiles
+.bash_profile
+.bashrc
+.gitconfig
+.mcp.json
+.profile
+.ripgreprc
+.zprofile
+.zshrc

@@ -1,0 +1,7 @@
+[submodule "vendor/libfprint"]
+	path = vendor/libfprint
+	url = https://gitlab.freedesktop.org/3v1n0/libfprint.git
+[submodule "vendor/libfprint-2-tod1-goodix"]
+	path = vendor/libfprint-2-tod1-goodix
+	url = https://git.launchpad.net/libfprint-2-tod1-goodix
+	branch = ubuntu/jammy-devel
