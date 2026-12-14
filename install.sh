@@ -63,7 +63,7 @@ case "$distro" in
   fedora)
     run dnf install -y fprintd fprintd-pam glib2 libgusb libgudev pixman nss libusb1 ;;
   opensuse)
-    run zypper --non-interactive install fprintd fprintd-pam glib2-tools libgusb-2-0 libgudev-1_0-0 libpixman-1-0 mozilla-nss libusb-1_0-0 ;;
+    run zypper --non-interactive install fprintd fprintd-pam glib2-tools libgusb2 libgudev-1_0-0 libpixman-1-0 mozilla-nss libusb-1_0-0 ;;
 esac
 
 # ---------------------------------------------------------------- files
