@@ -60,7 +60,7 @@ fprintd-verify
 
 ## License
 
-[AGPL-3.0-only](LICENSE) © Guillaume André, for the scripts and configuration in this repository.
+The scripts and configuration in this repository are licensed under [AGPL-3.0-only](LICENSE).
 
 Vendored components keep their own terms and are not covered by the AGPL:
 
