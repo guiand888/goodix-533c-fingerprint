@@ -48,7 +48,9 @@ confirm() {
     return 0
   fi
   local ans=""
-  { read -r -p "$1 [y/N] " ans </dev/tty; } 2>/dev/null || die "no terminal to confirm on; re-run with --yes"
+  # Probe the terminal separately: read -p prompts on stderr, so it must not be redirected.
+  { : </dev/tty; } 2>/dev/null || die "no terminal to confirm on; re-run with --yes"
+  read -r -p "$1 [y/N] " ans </dev/tty || die "no answer; re-run with --yes"
   [[ $ans =~ ^[Yy]$ ]]
 }
 
@@ -111,7 +113,10 @@ case "$distro" in
       run sed -i '/^\[main\]/a excludepkgs=libfprint*' /etc/dnf/dnf.conf
     fi ;;
   opensuse)
-    zypper locks 2>/dev/null | grep -q 'libfprint-2-2' || run zypper --non-interactive addlock libfprint-2-2 ;;
+    # The build overwrites files of both packages; updating either one alone breaks fprintd.
+    for pkg in libfprint-2-2 libfprint-2-tod1; do
+      zypper locks 2>/dev/null | grep -q "| $pkg " || run zypper --non-interactive addlock "$pkg"
+    done ;;
 esac
 
 log "Enabling fprintd"

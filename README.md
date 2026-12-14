@@ -49,14 +49,14 @@ fprintd-verify
 | `install.sh` | `--yes`                   | Overwrite without prompting                   |
 | `install.sh` | `--dry-run`               | Print actions, change nothing                 |
 
-`install.sh` installs fprintd, copies the build, reloads udev, restores SELinux contexts, blocks distro libfprint upgrades (dnf `excludepkgs` / zypper lock), restarts fprintd, and enables fingerprint login in PAM.
+`install.sh` installs fprintd, copies the build, reloads udev, restores SELinux contexts, blocks distro libfprint upgrades (dnf `excludepkgs` / zypper locks on `libfprint-2-2` and `libfprint-2-tod1`), restarts fprintd, and enables fingerprint login in PAM.
 
 ## Maintenance
 
 - **After a distro libfprint update or reinstall:** re-run `./install.sh`.
 - **Bump versions:** check out a new tag/commit in `vendor/libfprint` or `vendor/libfprint-2-tod1-goodix`, commit the updated submodule pointer, re-run both scripts. Pins: libfprint `v1.95.2+tod1`, Goodix module `ubuntu/jammy-devel` (53xc 0.0.6).
 - **Driver does not load:** pin libfprint to `v1.94.10+tod1`, then `v1.94.5+tod1`; check `journalctl -u fprintd`.
-- **Revert to stock:** remove `excludepkgs=libfprint*` from `/etc/dnf/dnf.conf` (or `zypper rl libfprint-2-2`), then `dnf reinstall libfprint` / `zypper in -f libfprint-2-2`.
+- **Revert to stock:** remove `excludepkgs=libfprint*` from `/etc/dnf/dnf.conf` (or `zypper rl libfprint-2-2 libfprint-2-tod1`), then `dnf reinstall libfprint` / `zypper in -f libfprint-2-2 libfprint-2-tod1`.
 
 ## License
 
