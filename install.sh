@@ -161,6 +161,6 @@ esac
 cat <<MSG
 
 Done. Next:  fprintd-enroll   then   fprintd-verify
-Note: a distro update of libfprint (or a forced 'dnf/zypper' reinstall) will overwrite this
-build; re-run ./install.sh afterwards.
+Note: distro updates of libfprint are now blocked (zypper locks / dnf excludepkgs).
+If you lift that block and update or reinstall libfprint, re-run ./install.sh afterwards.
 MSG
