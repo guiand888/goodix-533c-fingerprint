@@ -134,7 +134,22 @@ case "$distro" in
       warn "no authselect profile active; enable fingerprint auth manually"
     fi ;;
   opensuse)
-    run pam-config -a --fprintd ;;
+    # Not `pam-config -a --fprintd`: it edits common-auth, which GDM's password login includes, so
+    # that login waits on the reader. GDM already has its own gdm-fingerprint service.
+    active='^[[:space:]]*auth[[:space:]].*pam_fprintd'
+    for svc in sudo sudo-i polkit-1; do
+      pam=/etc/pam.d/$svc
+      if [ ! -e "$pam" ]; then
+        [ -e "/usr/lib/pam.d/$svc" ] || { warn "no PAM file for $svc, skipped"; continue; }
+        run install -m644 "/usr/lib/pam.d/$svc" "$pam"
+      fi
+      grep -qs "$active" "$pam" && continue
+      run sed -i '/^auth[[:space:]]\+include[[:space:]]\+common-auth/i auth     sufficient     pam_fprintd.so max-tries=1 timeout=10' "$pam"
+      [ "$dry" -eq 1 ] || grep -qs "$active" "$pam" || warn "could not add pam_fprintd to $pam, add it by hand"
+    done
+    if grep -qs "$active" /etc/pam.d/common-auth; then
+      warn "pam_fprintd is in common-auth, which delays GDM password logins; remove it with: pam-config -d --fprintd"
+    fi ;;
 esac
 
 cat <<MSG
