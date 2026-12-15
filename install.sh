@@ -109,9 +109,15 @@ fi
 log "Preventing the distro from replacing libfprint"
 case "$distro" in
   fedora)
-    if ! grep -qs '^excludepkgs=.*libfprint' /etc/dnf/dnf.conf; then
-      run sed -i '/^\[main\]/a excludepkgs=libfprint*' /etc/dnf/dnf.conf
-    fi ;;
+    # A drop-in, not dnf.conf: a second excludepkgs= line in one file replaces the first, while
+    # settings from separate files are added together.
+    run install -Dm644 /dev/stdin /etc/dnf/libdnf5.conf.d/90-goodix-libfprint.conf <<'CONF'
+[main]
+excludepkgs=libfprint*
+CONF
+    # grep reads all of dnf's output (no -q), so pipefail cannot turn a match into a failure.
+    [ "$dry" -eq 1 ] || dnf --dump-main-config 2>/dev/null | grep '^excludepkgs = .*libfprint' >/dev/null ||
+      warn "dnf is not excluding libfprint; check for an empty excludepkgs= line in its configuration" ;;
   opensuse)
     # The build overwrites files of both packages; updating either one alone breaks fprintd.
     for pkg in libfprint-2-2 libfprint-2-tod1; do
